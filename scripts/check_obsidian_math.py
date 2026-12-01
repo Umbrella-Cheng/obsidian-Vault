@@ -204,7 +204,13 @@ def check(text):
             display = n
             display_lines = []
             continue
-        tokens = list(math_tokens(s))
+        # €$ 是字面货币符号（如欧元美元），只在数学环境外排除。
+        # 不把所有数字开头的 $ 当作货币：$2x$ 仍是合法公式。
+        tokens = []
+        for a, b in math_tokens(s):
+            if b - a == 1 and a > 0 and s[a - 1] == '€' and len(tokens) % 2 == 0:
+                continue
+            tokens.append((a, b))
         if any(b - a != 1 for a, b in tokens):
             issues.append(Issue(n, 'M002', '双美元或连续美元定界符未独占一行；请按规范拆分公式块'))
             continue
@@ -281,6 +287,13 @@ def self_test():
         ('化学公式', r'$\ce{CaCl2 -> Ca^{2+} + 2Cl-}$', []),
         ('空公式块', '$$\n$$', ['M006']),
         ('左右定界符', r'$\left(x$', ['M101']),
+        ('货币符号', '€$1、€$10；€$', []),
+        ('货币与公式混排', '€$10，且 $2x=4$；€$50', []),
+        ('货币旁未闭合公式', '€$1，且 $x=1', ['M003']),
+        ('货币旁非法公式块', '€$1，且 $$x$$', ['M002']),
+        ('数学内部美元仍配对', '$€$', []),
+        ('货币不掩盖独立单美元', '€$10\n$\nx=1\n$', ['M001', 'M001']),
+        ('数字开头的公式', '$2x=4$', []),
         ('空白文件', '', []),
     ]
     for name, text, expected in tests:

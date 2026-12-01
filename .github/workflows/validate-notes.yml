@@ -19,6 +19,37 @@ jobs:
         with:
           persist-credentials: false
       - name: Run regression tests
-        run: python3 scripts/check_obsidian_math.py --self-test
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 scripts/check_obsidian_math.py --self-test | tee "$RUNNER_TEMP/obsidian-tests.txt"
       - name: Check Markdown formulas
-        run: python3 scripts/check_obsidian_math.py .
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 scripts/check_obsidian_math.py . | tee "$RUNNER_TEMP/obsidian-math.txt"
+      - name: Publish validation summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '## Obsidian 数学源码检查'
+            echo
+            echo '### 回归测试'
+            if [[ -f "$RUNNER_TEMP/obsidian-tests.txt" ]]; then
+              cat "$RUNNER_TEMP/obsidian-tests.txt"
+            else
+              echo '未执行，请查看作业日志。'
+            fi
+            echo
+            echo '### 全库扫描'
+            if [[ -f "$RUNNER_TEMP/obsidian-math.txt" ]]; then
+              printf '%s\n' '~~~text'
+              cat "$RUNNER_TEMP/obsidian-math.txt"
+              printf '%s\n' '~~~'
+            else
+              echo '未执行，请查看作业日志。'
+            fi
+            echo
+            echo '静态源码检查不等同于科学审查或 Obsidian 客户端渲染验证。'
+          } >> "$GITHUB_STEP_SUMMARY"
