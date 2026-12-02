@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="410" viewBox="0 0 800 410" role="img" aria-label="U形管渗透作用初期与动态平衡示意图">
+  <rect width="800" height="410" rx="12" fill="#fff"/>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#2563a6"/></marker>
+    <pattern id="membrane" width="5" height="8" patternUnits="userSpaceOnUse"><rect width="5" height="8" fill="#f8fafc"/><path d="M0 0H5" stroke="#435366" stroke-width="2"/></pattern>
+  </defs>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" fill="#243447" text-anchor="middle">
+    <text x="400" y="29" font-size="21" font-weight="bold">U形管中的渗透作用</text>
+    <text x="200" y="60" font-size="17" font-weight="bold">初始：液面等高</text>
+    <text x="600" y="60" font-size="17" font-weight="bold">平衡：存在液面高度差</text>
+    <g transform="translate(0 0)">
+      <path d="M80 140H140V250Q140 280 200 280Q260 280 260 250V140H320V250Q320 340 200 340Q80 340 80 250Z" fill="#dceefb"/>
+      <path d="M200 280Q260 280 260 250V140H320V250Q320 340 200 340Z" fill="#f4deb0"/>
+      <path d="M80 84V250Q80 340 200 340Q320 340 320 250V84M140 84V250Q140 280 200 280Q260 280 260 250V84" stroke="#243447" stroke-width="3" fill="none"/>
+      <path d="M80 140H140M260 140H320" stroke="#55728a" stroke-width="2"/>
+      <rect x="196" y="280" width="8" height="60" fill="url(#membrane)" stroke="#435366"/>
+      <g fill="#a56a17"><circle cx="278" cy="160" r="4"/><circle cx="303" cy="178" r="4"/><circle cx="279" cy="204" r="4"/><circle cx="300" cy="230" r="4"/><circle cx="275" cy="265" r="4"/><circle cx="241" cy="303" r="4"/><circle cx="286" cy="289" r="4"/><circle cx="220" cy="325" r="4"/></g>
+      <path d="M160 293H240" stroke="#2563a6" stroke-width="3.5" marker-end="url(#arrow)"/><path d="M240 314H160" stroke="#2563a6" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <text x="110" y="125" font-size="15">清水</text><text x="290" y="125" font-size="15">蔗糖溶液</text>
+      <path d="M200 343V353" stroke="#435366" stroke-width="2"/><text x="200" y="373" font-size="14">半透膜</text>
+    </g>
+    <g transform="translate(400 0)">
+      <path d="M80 185H140V250Q140 280 200 280Q260 280 260 250V95H320V250Q320 340 200 340Q80 340 80 250Z" fill="#dceefb"/>
+      <path d="M200 280Q260 280 260 250V95H320V250Q320 340 200 340Z" fill="#f4deb0"/>
+      <path d="M80 76V250Q80 340 200 340Q320 340 320 250V76M140 76V250Q140 280 200 280Q260 280 260 250V76" stroke="#243447" stroke-width="3" fill="none"/>
+      <path d="M80 185H140M260 95H320" stroke="#55728a" stroke-width="2"/>
+      <rect x="196" y="280" width="8" height="60" fill="url(#membrane)" stroke="#435366"/>
+      <g fill="#a56a17"><circle cx="280" cy="120" r="4"/><circle cx="300" cy="158" r="4"/><circle cx="278" cy="199" r="4"/><circle cx="300" cy="244" r="4"/><circle cx="275" cy="277" r="4"/><circle cx="245" cy="300" r="4"/><circle cx="291" cy="288" r="4"/><circle cx="220" cy="325" r="4"/></g>
+      <path d="M160 293H240M240 314H160" stroke="#2563a6" stroke-width="2.5" marker-end="url(#arrow)"/>
+      <path d="M141 185H350M321 95H350" stroke="#667788" stroke-width="1.5" stroke-dasharray="5 5"/><path d="M345 95H355M350 95V185M345 185H355" stroke="#435366" stroke-width="2" fill="none"/><text x="372" y="145" font-size="15">Δh</text>
+      <text x="110" y="173" font-size="15">清水</text><text x="290" y="72" font-size="14">蔗糖溶液</text>
+      <path d="M200 343V353" stroke="#435366" stroke-width="2"/><text x="200" y="373" font-size="14">半透膜</text>
+    </g>
+    <circle cx="173" cy="394" r="4" fill="#a56a17"/><text x="235" y="399" font-size="13">蔗糖分子</text><path d="M320 394H356" stroke="#2563a6" stroke-width="2" marker-end="url(#arrow)"/><text x="447" y="399" font-size="13">水分子交换（示意）</text><text x="675" y="399" font-size="12">非按比例绘制</text>
+  </g>
+</svg>
